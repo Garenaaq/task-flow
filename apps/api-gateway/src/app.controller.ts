@@ -5,8 +5,13 @@ import { AppService } from './app.service.js';
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Get('auth/ping')
+  pingAuth() {
+    return this.appService.pingAuth();
+  }
+
+  @Get('health')
+  getHealth() {
+    this.appService.getHealth();
   }
 }
